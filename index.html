@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurul Bayan Science Academy | Excellence in Knowledge</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@300;400;500;600;700;800&family=Great+Vibes&family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#064e3b',    // Deep Emerald
+                        primaryLight: '#059669',
+                        secondary: '#d97706',  // Amber
+                        gold: '#C5A059',       // Muted Gold
+                        cream: '#FEFCE8',      // Light Cream
+                        dark: '#0f172a',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        classic: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.1)',
+                        'gold': '0 4px 14px 0 rgba(197, 160, 89, 0.3)',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Pattern Background */
+        .islamic-pattern {
+            background-color: #ffffff;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23064e3b' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .arabic-text { font-family: 'Amiri', serif; }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #059669; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #064e3b; }
+
+        /* Loader */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #d97706;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Digital Stamp CSS */
+        .stamp {
+            width: 120px;
+            height: 120px;
+            border: 3px double #064e3b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #064e3b;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 10px;
+            transform: rotate(-15deg);
+            position: relative;
+            background: rgba(6, 78, 59, 0.05);
+            mask-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.5"/></svg>');
+        }
+        .stamp-inner {
+            border: 1px solid #064e3b;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Chat Styles */
+        .chat-bubble-me { background: #064e3b; color: white; border-radius: 12px 12px 0 12px; }
+        .chat-bubble-them { background: #f3f4f6; color: #1f2937; border-radius: 12px 12px 12px 0; }
+
+        /* Print Specifics - FIXED */
+        @media print {
+            body > *:not(#print-area) {
+                display: none !important;
+            }
+            #print-area {
+                display: block !important;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: white;
+                z-index: 99999;
+                padding: 0;
+                margin: 0;
+            }
+            @page {
+                size: auto;
+                margin: 0mm;
+            }
+        }
+    </style>
+</head>
+<body class="islamic-pattern min-h-screen flex flex-col text-gray-800">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-primary/95 backdrop-blur-md border-b border-gold/30 shadow-lg transition-all duration-300 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer group" onclick="router.navigate('/')">
+                    <div class="relative h-12 w-12 mr-3 flex-shrink-0">
+                        <div class="absolute inset-0 bg-gold rounded-full opacity-20 group-hover:animate-ping"></div>
+                        <div class="relative h-12 w-12 bg-white rounded-full flex items-center justify-center text-primary font-bold text-xl border-2 border-gold shadow-lg z-10">NB</div>
+                    </div>
+                    <div class="text-white">
+                        <h1 class="font-display font-bold text-lg leading-tight tracking-wide">Nurul Bayan <span class="text-gold">Academy</span></h1>
+                        <p class="text-[10px] text-gray-300 uppercase tracking-widest">Science & Heritage</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" onclick="router.navigate('/')" class="text-gray-200 hover:text-gold font-medium text-sm uppercase tracking-wide transition">Home</a>
+                    
+                    <div id="nav-guest" class="flex items-center space-x-3 ml-2">
+                        <button onclick="router.navigate('/login')" class="text-white hover:text-gold font-medium text-sm transition">Login</button>
+                        <button onclick="router.navigate('/register')" class="bg-gradient-to-r from-secondary to-yellow-600 text-white hover:shadow-gold px-6 py-2 rounded-full font-bold shadow-md transition transform hover:-translate-y-0.5 text-sm">Join Now</button>
+                    </div>
+
+                    <div id="nav-user" class="hidden flex items-center space-x-4 ml-2">
+                        <a href="#" onclick="router.navigate('/dashboard')" class="text-gray-200 hover:text-gold font-medium text-sm uppercase tracking-wide">Dashboard</a>
+                        <a href="#" id="nav-admin-link" onclick="router.navigate('/admin')" class="hidden bg-red-600 text-white px-3 py-1 rounded-md text-xs font-bold hover:bg-red-700 transition shadow-lg">Admin Panel</a>
+                        
+                        <div class="relative group">
+                            <button class="flex items-center space-x-2 text-white bg-white/10 px-4 py-2 rounded-full hover:bg-white/20 transition">
+                                <i class="fas fa-user-circle text-xl text-gold"></i>
+                                <span id="nav-username" class="font-semibold text-sm max-w-[100px] truncate">User</span>
+                            </button>
+                            <!-- Dropdown -->
+                            <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl py-2 hidden group-hover:block animate-fade-in text-gray-800 border border-gray-100 ring-1 ring-black ring-opacity-5">
+                                <a href="#" onclick="authManager.logout()" class="block px-4 py-2 text-sm hover:bg-red-50 text-red-600"><i class="fas fa-sign-out-alt mr-2"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white hover:text-gold text-2xl p-2"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-t border-primaryLight absolute w-full shadow-xl">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#" onclick="router.navigate('/'); toggleMobileMenu()" class="block px-4 py-3 rounded-lg text-white hover:bg-white/10">Home</a>
+                <div id="mob-nav-guest">
+                    <a href="#" onclick="router.navigate('/login'); toggleMobileMenu()" class="block px-4 py-3 rounded-lg text-white hover:bg-white/10">Login</a>
+                    <a href="#" onclick="router.navigate('/register'); toggleMobileMenu()" class="block px-4 py-3 rounded-lg text-gold font-bold hover:bg-white/10">Register</a>
+                </div>
+                <div id="mob-nav-user" class="hidden">
+                    <a href="#" onclick="router.navigate('/dashboard'); toggleMobileMenu()" class="block px-4 py-3 rounded-lg text-white hover:bg-white/10">Dashboard</a>
+                    <a href="#" id="mob-nav-admin" onclick="router.navigate('/admin'); toggleMobileMenu()" class="hidden block px-4 py-3 rounded-lg text-red-300 font-bold hover:bg-white/10">Admin Panel</a>
+                    <a href="#" onclick="authManager.logout()" class="block px-4 py-3 rounded-lg text-red-400 hover:bg-white/10">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main id="app-container" class="flex-grow pt-20 no-print min-h-screen">
+        <!-- Content injected here -->
+    </main>
+
+    <!-- FLOATING ACTIONS (Chat & WhatsApp) -->
+    <div id="floating-actions" class="fixed bottom-6 right-6 z-40 flex flex-col gap-4 hidden no-print">
+        <a href="https://wa.me/2348107907647" target="_blank" class="w-14 h-14 bg-green-500 rounded-full shadow-lg flex items-center justify-center text-white text-3xl hover:scale-110 transition animate-bounce">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <button onclick="chatManager.toggleChat()" class="w-14 h-14 bg-primary rounded-full shadow-lg flex items-center justify-center text-white text-2xl hover:bg-primaryLight transition relative">
+            <i class="fas fa-comments"></i>
+            <span id="chat-badge" class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">!</span>
+        </button>
+    </div>
+
+    <!-- CHAT MODAL -->
+    <div id="chat-modal" class="fixed bottom-24 right-6 z-40 w-80 md:w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 hidden flex flex-col overflow-hidden no-print transform transition-all scale-95 opacity-0">
+        <div class="bg-primary p-4 flex justify-between items-center text-white">
+            <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mr-2"><i class="fas fa-user-shield"></i></div>
+                <div>
+                    <h3 class="font-bold text-sm" id="chat-header-name">Admin Support</h3>
+                    <p class="text-[10px] text-green-200">Online</p>
+                </div>
+            </div>
+            <button onclick="chatManager.toggleChat()" class="text-white hover:text-gray-300"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="chat-messages" class="h-80 overflow-y-auto p-4 bg-gray-50 space-y-3">
+            <!-- Messages injected here -->
+        </div>
+        <form onsubmit="chatManager.sendMessage(event)" class="p-3 bg-white border-t border-gray-100 flex gap-2">
+            <input type="text" id="chat-input" placeholder="Type a message..." class="flex-1 border border-gray-200 rounded-full px-4 py-2 text-sm focus:ring-1 focus:ring-primary focus:outline-none">
+            <button type="submit" class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-primaryLight shadow"><i class="fas fa-paper-plane text-xs"></i></button>
+        </form>
+    </div>
+
+    <!-- BROADCAST MODAL -->
+    <div id="broadcast-modal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-float">
+            <div class="bg-gradient-to-r from-secondary to-yellow-600 p-6 text-center text-white relative">
+                <i class="fas fa-bullhorn text-4xl mb-2 opacity-90"></i>
+                <h2 class="text-2xl font-bold font-display">Announcement</h2>
+                <button onclick="document.getElementById('broadcast-modal').classList.add('hidden')" class="absolute top-4 right-4 text-white/80 hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8 text-center">
+                <h3 class="font-bold text-gray-800 text-lg mb-2" id="broadcast-title">Title</h3>
+                <p class="text-gray-600 leading-relaxed" id="broadcast-message">Message...</p>
+                <button onclick="document.getElementById('broadcast-modal').classList.add('hidden')" class="mt-6 bg-primary text-white px-8 py-2 rounded-full font-bold shadow hover:bg-primaryLight">Acknowledged</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT AREA (Initially Hidden) -->
+    <div id="print-area" class="hidden"></div>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-gray-300 pt-16 pb-8 border-t-4 border-gold relative no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="h-10 w-10 bg-gradient-to-br from-primary to-black rounded-lg flex items-center justify-center text-gold font-bold mr-3 border border-gold">NB</div>
+                        <h3 class="text-white text-xl font-display font-bold">Nurul Bayan</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Fostering a generation of scholars equipped with both divine knowledge and modern scientific understanding.</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="text-white text-lg font-bold mb-6 text-gold">Contact</h4>
+                    <p class="text-sm text-gray-400 mb-2"><i class="fas fa-map-marker-alt mr-2 text-primary"></i> Kano, Nigeria</p>
+                    <p class="text-sm text-gray-400 mb-2"><i class="fas fa-envelope mr-2 text-primary"></i> info@nurulbayan.edu</p>
+                    <p class="text-sm text-gray-400"><i class="fab fa-whatsapp mr-2 text-green-500"></i> +234 810 790 7647</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center">
+                    <p class="text-white arabic-text text-3xl mb-3 text-gold">رَبِّ زِدْنِي عِلْمًا</p>
+                    <p class="text-sm italic text-gray-400">"My Lord, increase me in knowledge."</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2025 Nurul Bayan Science Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TEMPLATES -->
+
+    <!-- 1. LANDING PAGE -->
+    <template id="tpl-landing">
+        <div class="animate-fade-in">
+            <!-- Hero -->
+            <div class="relative bg-primary min-h-[600px] flex items-center overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-20"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/60"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center pt-10">
+                    <div class="text-white space-y-6 z-10 text-center md:text-left">
+                        <span class="inline-block px-4 py-1 rounded-full bg-gold/20 border border-gold/50 text-gold text-xs font-bold tracking-[0.2em]">ISLAMIC SCIENCE ACADEMY</span>
+                        <h1 class="text-5xl md:text-7xl font-bold font-display leading-tight">Knowledge <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-200">Illuminated</span></h1>
+                        <p class="text-lg text-gray-200 max-w-lg mx-auto md:mx-0 leading-relaxed">Where the timeless wisdom of the Quran meets the precision of modern science.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-6">
+                            <button onclick="router.navigate('/register')" class="bg-gold text-primary hover:bg-white hover:text-primary px-8 py-4 rounded-full font-bold shadow-gold transition transform hover:-translate-y-1">Start Learning</button>
+                        </div>
+                    </div>
+                    <div class="hidden md:block relative animate-float">
+                        <img src="https://img.freepik.com/free-vector/gradient-islamic-new-year-illustration_23-2149497558.jpg" class="rounded-[2rem] shadow-2xl border-4 border-white/10 rotate-3 hover:rotate-0 transition duration-500 h-[400px] w-full object-cover">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features -->
+            <div class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-display font-bold text-primary">Why Choose Us?</h2>
+                    <div class="h-1 w-20 bg-gold mx-auto mt-4 rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-glass border border-gray-100 hover:-translate-y-2 transition duration-300">
+                        <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-2xl text-primary mb-6"><i class="fas fa-quran"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Authentic Sources</h3>
+                        <p class="text-gray-600 text-sm">Curriculum rooted in the Quran and Sunnah, taught by qualified scholars.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-glass border border-gray-100 hover:-translate-y-2 transition duration-300">
+                        <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center text-2xl text-secondary mb-6"><i class="fas fa-atom"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Modern Science</h3>
+                        <p class="text-gray-600 text-sm">Comprehensive science education integrated with Islamic ethics.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-glass border border-gray-100 hover:-translate-y-2 transition duration-300">
+                        <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center text-2xl text-gold mb-6"><i class="fas fa-certificate"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Verified Certification</h3>
+                        <p class="text-gray-600 text-sm">Earn verifiable certificates upon completion of your courses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 2. AUTH PAGE -->
+    <template id="tpl-auth">
+        <div class="min-h-[calc(100vh-80px)] flex items-center justify-center py-12 px-4 relative overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
+            <div class="bg-white/90 backdrop-blur w-full max-w-md p-8 rounded-3xl shadow-2xl relative z-10 border border-white">
+                <div class="text-center mb-8">
+                    <div class="mx-auto h-16 w-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-lg ring-4 ring-gold/30">NB</div>
+                    <h2 id="auth-title" class="text-2xl font-bold text-gray-900 font-display">Welcome Back</h2>
+                    <p class="mt-2 text-sm text-gray-600"><span id="auth-subtitle">Sign in to access your dashboard</span></p>
+                </div>
+                <form class="space-y-5" id="auth-form">
+                    <div id="field-fullname" class="hidden">
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Full Name</label>
+                        <input name="fullname" type="text" class="block w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition bg-gray-50" placeholder="e.g. Ibrahim Musa">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Email / Username</label>
+                        <input name="email" type="text" required class="block w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition bg-gray-50" placeholder="student@example.com or Edu">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Password</label>
+                        <input name="password" type="password" required class="block w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition bg-gray-50" placeholder="••••••••">
+                    </div>
+                    <button type="submit" id="auth-btn" class="w-full py-3.5 px-4 rounded-xl text-white bg-primary hover:bg-primaryLight font-bold shadow-lg transition transform active:scale-95">Sign In</button>
+                </form>
+                <div class="text-center mt-6">
+                    <button id="auth-switch" class="text-sm text-secondary hover:underline font-medium">Don't have an account? Register</button>
+                </div>
+                <div id="auth-error" class="mt-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg hidden text-center border border-red-100"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 3. ACKNOWLEDGEMENT SLIP MODAL -->
+    <template id="tpl-slip-modal">
+        <div class="fixed inset-0 z-[100] overflow-y-auto bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-0 overflow-hidden transform transition-all scale-100">
+                <div class="bg-primary p-6 text-center">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/20 text-white text-xl mb-3"><i class="fas fa-check"></i></div>
+                    <h2 class="text-xl font-bold text-white">Registration Complete</h2>
+                </div>
+                <div class="p-6 bg-gray-50">
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm relative overflow-hidden" id="slip-preview-content">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none"><i class="fas fa-university text-9xl"></i></div>
+                        <div class="flex justify-between items-start mb-6 border-b border-dashed border-gray-300 pb-4">
+                            <div><h3 class="font-bold text-primary text-lg">Nurul Bayan</h3><p class="text-xs text-gray-500">Science Academy</p></div>
+                            <div class="text-right"><span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">Admitted</span></div>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between"><span class="text-gray-500">Name:</span> <span class="font-bold" id="slip-name">...</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">App No:</span> <span class="font-mono font-bold text-secondary" id="slip-app-no">...</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Date:</span> <span id="slip-date">...</span></div>
+                        </div>
+                        <div class="mt-6 flex flex-col items-center"><img id="slip-qr" src="" class="w-24 h-24 border p-1 rounded bg-white"><p class="text-[10px] text-gray-400 mt-2 text-center">Scan to verify admission status</p></div>
+                    </div>
+                </div>
+                <div class="p-6 bg-white border-t border-gray-100 flex gap-3">
+                    <button onclick="router.navigate('/dashboard')" class="flex-1 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition">Dashboard</button>
+                    <button onclick="printManager.printSlip()" class="flex-1 py-3 bg-primary text-white rounded-xl font-bold hover:bg-primaryLight shadow-lg transition"><i class="fas fa-download mr-2"></i> Download Slip</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 4. DASHBOARD -->
+    <template id="tpl-dashboard">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+            <!-- User Header -->
+            <div class="bg-gradient-to-r from-primary to-emerald-900 rounded-3xl p-8 text-white mb-10 shadow-gold relative overflow-hidden">
+                <div class="absolute right-0 top-0 h-full w-1/2 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-10"></div>
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div>
+                        <h1 class="text-3xl font-display font-bold">As-Salamu Alaikum, <span id="user-name-display" class="text-gold">Student</span></h1>
+                        <p class="text-emerald-200 mt-1 flex items-center gap-2"><i class="fas fa-id-card"></i> ID: <span id="user-app-no" class="font-mono bg-white/10 px-2 rounded">Loading...</span></p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="printManager.printSlip()" class="px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur rounded-lg text-sm font-bold border border-white/20 transition"><i class="fas fa-file-invoice mr-2"></i> Slip</button>
+                        <button onclick="printManager.printTranscript()" class="px-4 py-2 bg-gold text-primary hover:bg-white rounded-lg text-sm font-bold shadow-lg transition"><i class="fas fa-graduation-cap mr-2"></i> Transcript</button>
+                        <div class="bg-black/30 px-5 py-2 rounded-xl text-center backdrop-blur">
+                            <span class="block text-[10px] uppercase tracking-wider text-gray-400">Total Score</span>
+                            <span class="block font-bold text-xl text-white" id="total-score">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="student-notification-area" class="mb-8 hidden animate-bounce-in">
+                 <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg shadow-sm flex items-start gap-3">
+                    <i class="fas fa-bell text-blue-600 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold text-blue-800 text-sm">New Message from Admin</h4>
+                        <p class="text-sm text-blue-700 mt-1" id="admin-message-content">...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Grid -->
+            <div>
+                <h2 class="text-xl font-bold text-primary mb-6 flex items-center"><i class="fas fa-book-open mr-2"></i> Available Courses</h2>
+                <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Dynamic Cards -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 5. COURSE DETAIL -->
+    <template id="tpl-course">
+        <div class="animate-fade-in">
+            <div class="bg-dark text-white pt-10 pb-20 relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-5"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <button onclick="router.navigate('/dashboard')" class="mb-6 text-gray-400 hover:text-white flex items-center transition"><i class="fas fa-arrow-left mr-2"></i> Dashboard</button>
+                    <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+                        <div>
+                            <span id="course-subject" class="bg-secondary/20 text-secondary border border-secondary/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide mb-3 inline-block">Subject</span>
+                            <h1 id="course-title" class="text-3xl md:text-5xl font-display font-bold mb-3">Course Title</h1>
+                            <p id="course-desc" class="text-gray-400 max-w-2xl text-sm leading-relaxed">Description...</p>
+                        </div>
+                        <div id="cert-lock-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20 pb-20">
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                        <h3 class="font-bold text-gray-800">Course Content</h3>
+                        <div class="flex items-center gap-3">
+                            <div class="w-32 bg-gray-200 rounded-full h-2 overflow-hidden"><div id="course-progress-bar" class="bg-primary h-full w-0 transition-all duration-1000"></div></div>
+                            <span class="text-xs font-bold text-primary" id="progress-text">0%</span>
+                        </div>
+                    </div>
+                    <ul id="lesson-list" class="divide-y divide-gray-100"></ul>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 6. LESSON VIEW -->
+    <template id="tpl-lesson">
+        <div class="bg-dark min-h-screen text-white flex flex-col">
+            <div class="px-4 py-3 bg-gray-900 border-b border-gray-800 flex items-center justify-between z-30">
+                <div class="flex items-center overflow-hidden">
+                    <button onclick="window.history.back()" class="mr-4 p-2 hover:bg-white/10 rounded-full transition"><i class="fas fa-chevron-left"></i></button>
+                    <h1 class="font-bold text-sm md:text-base truncate text-gray-200" id="lesson-header-title">Lesson Title</h1>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                    <button id="btn-quiz" onclick="quizManager.initQuiz()" class="bg-secondary hover:bg-yellow-600 text-white px-4 py-2 rounded-full text-xs font-bold transition shadow-lg flex items-center"><i class="fas fa-star mr-2"></i> Take Quiz</button>
+                    <button id="btn-complete" onclick="dataManager.markComplete()" class="bg-primary hover:bg-primaryLight text-white px-4 py-2 rounded-full text-xs font-bold transition flex items-center"><i class="far fa-check-circle mr-2"></i> Mark Done</button>
+                </div>
+            </div>
+            <div class="flex-grow flex flex-col lg:flex-row h-[calc(100vh-65px)] overflow-hidden relative">
+                <div class="flex-1 flex flex-col overflow-y-auto bg-black relative custom-scrollbar">
+                    <div class="w-full bg-black aspect-video flex items-center justify-center relative border-b border-gray-800">
+                        <video id="video-player" controls class="w-full h-full hidden"></video>
+                        <iframe id="iframe-player" class="w-full h-full hidden" frameborder="0" allowfullscreen></iframe>
+                        <div id="text-player" class="w-full h-full hidden p-8 bg-white text-gray-800 overflow-y-auto"></div>
+                        <div id="content-placeholder" class="text-gray-500"><i class="fas fa-play-circle text-4xl mb-2 block text-center"></i> No Media</div>
+                    </div>
+                    <div class="p-6 md:p-10 max-w-4xl mx-auto w-full">
+                        <span class="text-xs text-secondary font-bold uppercase tracking-widest mb-2 block">Lesson Details</span>
+                        <h2 id="lesson-title" class="text-2xl md:text-3xl font-bold mb-4 text-white">Title</h2>
+                        <div class="prose prose-invert max-w-none text-gray-400 leading-relaxed text-sm md:text-base"><p id="lesson-desc">Description...</p></div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-80 bg-gray-900 border-l border-gray-800 flex-shrink-0 flex flex-col h-1/3 lg:h-auto">
+                    <div class="p-4 border-b border-gray-800 bg-gray-900 font-bold text-xs uppercase tracking-widest text-gray-400">Up Next</div>
+                    <ul id="lesson-sidebar-list" class="overflow-y-auto flex-1 divide-y divide-gray-800/50 p-0"></ul>
+                </div>
+                <!-- Quiz Modal -->
+                <div id="quiz-overlay" class="absolute inset-0 bg-gray-900/95 z-50 hidden flex flex-col items-center justify-center p-4">
+                    <div class="bg-white text-gray-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                        <div class="bg-primary p-4 flex justify-between items-center text-white shrink-0"><div><h3 class="font-bold text-lg">Knowledge Check</h3><p class="text-xs opacity-80">10 Questions</p></div><div class="bg-white/20 px-4 py-2 rounded-lg font-mono font-bold text-xl flex items-center" id="quiz-timer"><i class="fas fa-clock mr-2 text-sm"></i> 01:30</div></div>
+                        <div id="quiz-body" class="p-6 overflow-y-auto flex-1 space-y-8"></div>
+                        <div class="p-4 bg-gray-50 border-t border-gray-200 shrink-0 flex justify-between items-center"><button onclick="quizManager.close()" class="text-gray-500 hover:text-red-500 font-bold text-sm">Cancel</button><button onclick="quizManager.submit()" class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-primaryLight shadow-lg">Submit Answers</button></div>
+                    </div>
+                </div>
+                <div id="quiz-success" class="absolute inset-0 bg-black/90 z-[60] hidden flex items-center justify-center p-6 text-center animate-fade-in">
+                    <div class="bg-white rounded-3xl p-8 max-w-md w-full relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-5"></div>
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600 text-3xl animate-bounce"><i class="fas fa-trophy"></i></div>
+                        <h2 class="text-2xl font-bold text-primary mb-2">MashaAllah!</h2>
+                        <p class="text-gray-600 mb-6">You have completed the quiz.</p>
+                        <div class="bg-gray-50 rounded-xl p-4 mb-6 border border-gray-100"><p class="text-xs uppercase text-gray-400 font-bold">Your Score</p><p class="text-4xl font-bold text-secondary" id="quiz-result-score">0/100</p></div>
+                        <button onclick="document.getElementById('quiz-success').classList.add('hidden')" class="w-full bg-primary text-white py-3 rounded-xl font-bold hover:bg-primaryLight">Continue Learning</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 7. ADMIN PANEL -->
+    <template id="tpl-admin">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <h1 class="text-3xl font-bold text-primary border-l-8 border-gold pl-4 mb-8">Admin Dashboard</h1>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-8 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-gray-800">System Broadcast</h3>
+                    <p class="text-sm text-gray-500">Send a notification to all students</p>
+                </div>
+                <button onclick="adminManager.sendBroadcast()" class="bg-secondary text-white px-6 py-2 rounded-full font-bold shadow hover:bg-yellow-600"><i class="fas fa-bullhorn mr-2"></i> Send New</button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-8 border-b border-gray-200 pb-1">
+                <button onclick="adminManager.switchTab('courses')" id="tab-courses" class="px-6 py-2 rounded-t-lg font-bold bg-primary text-white">Manage Courses</button>
+                <button onclick="adminManager.switchTab('students')" id="tab-students" class="px-6 py-2 rounded-t-lg font-bold bg-gray-100 text-gray-500 hover:bg-gray-200">Student Progress</button>
+            </div>
+
+            <!-- Tab: Courses -->
+            <div id="view-courses" class="space-y-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-800 mb-4 flex items-center"><i class="fas fa-plus-circle text-secondary mr-2"></i> Create New Course</h3>
+                    <form id="form-add-course" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" name="title" required placeholder="Course Title" class="border p-3 rounded-lg bg-gray-50">
+                        <input type="text" name="subject" required placeholder="Subject (e.g. Fiqh)" class="border p-3 rounded-lg bg-gray-50">
+                        <select name="level" class="border p-3 rounded-lg bg-gray-50"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+                        <textarea name="description" rows="1" placeholder="Short description" class="border p-3 rounded-lg bg-gray-50 md:col-span-2"></textarea>
+                        <button type="submit" class="bg-primary text-white py-3 rounded-lg font-bold md:col-span-2 hover:bg-primaryLight">Create Course</button>
+                    </form>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-800 mb-4 flex items-center"><i class="fas fa-video text-secondary mr-2"></i> Add Lesson Content</h3>
+                    <form id="form-add-lesson" class="space-y-4">
+                        <select id="admin-course-select" name="courseId" required class="w-full border p-3 rounded-lg bg-gray-50"></select>
+                        <input type="text" name="title" required placeholder="Lesson Title" class="w-full border p-3 rounded-lg bg-gray-50">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                             <select name="type" class="border p-3 rounded-lg bg-gray-50" onchange="document.getElementById('vid-inp').classList.toggle('hidden', this.value!=='video'); document.getElementById('txt-inp').classList.toggle('hidden', this.value!=='text')">
+                                <option value="video">Video Lesson</option>
+                                <option value="text">Reading Material</option>
+                            </select>
+                            <input type="text" id="vid-inp" name="videoUrl" placeholder="Video URL (YouTube/MP4)" class="border p-3 rounded-lg bg-gray-50">
+                        </div>
+                        <textarea id="txt-inp" name="textContent" rows="3" placeholder="Text Content..." class="hidden w-full border p-3 rounded-lg bg-gray-50"></textarea>
+                        <button type="submit" class="w-full bg-dark text-white py-3 rounded-lg font-bold">Add Lesson</button>
+                    </form>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="bg-gray-50 px-6 py-3 font-bold text-gray-500 uppercase text-xs">Existing Courses</div>
+                    <ul id="admin-course-list" class="divide-y divide-gray-100"></ul>
+                </div>
+            </div>
+
+            <!-- Tab: Students -->
+            <div id="view-students" class="hidden">
+                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="flex justify-between items-center p-4 bg-gray-50 border-b border-gray-100">
+                        <h3 class="font-bold text-gray-700">All Students</h3>
+                        <button onclick="adminManager.exportStudents()" class="bg-primary hover:bg-primaryLight text-white px-4 py-2 rounded-lg text-sm font-bold shadow transition"><i class="fas fa-file-export mr-2"></i> Download List</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-primary text-white">
+                                <tr>
+                                    <th class="p-4 text-xs uppercase">App No</th>
+                                    <th class="p-4 text-xs uppercase">Name</th>
+                                    <th class="p-4 text-xs uppercase">Progress</th>
+                                    <th class="p-4 text-xs uppercase">Score</th>
+                                    <th class="p-4 text-xs uppercase text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-student-list" class="divide-y divide-gray-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, setDoc, doc, getDoc, updateDoc, deleteDoc, arrayUnion, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        // CONFIG (Provided)
+        const firebaseConfig = {
+            apiKey: "AIzaSyB3nMQMbc_nlQqcKUEsH-puraiUzrXQLY0",
+            authDomain: "nurul-bayan-science-academy.firebaseapp.com",
+            projectId: "nurul-bayan-science-academy",
+            storageBucket: "nurul-bayan-science-academy.firebasestorage.app",
+            messagingSenderId: "86444557578",
+            appId: "1:86444557578:web:ec17056fa02214e4b126f3"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // STATE
+        const state = {
+            user: null,
+            userData: null,
+            isAdmin: false,
+            courses: [],
+            students: [],
+            currentCourse: null,
+            currentLessons: [],
+            activeLesson: null,
+            chatRecipient: null // For Admin
+        };
+
+        // --- ROUTING ---
+        const router = {
+            container: document.getElementById('app-container'),
+            navigate: function(path, data = null) {
+                window.scrollTo(0,0);
+                if (['/dashboard', '/course', '/lesson'].includes(path) && !state.user) return this.navigate('/login');
+                if (path === '/admin' && !state.isAdmin) return this.navigate('/');
+                
+                const navUser = document.getElementById('nav-user');
+                const navGuest = document.getElementById('nav-guest');
+                const mobUser = document.getElementById('mob-nav-user');
+                const mobGuest = document.getElementById('mob-nav-guest');
+                const floatAct = document.getElementById('floating-actions');
+                
+                if(state.user) {
+                    navUser.classList.remove('hidden'); navUser.classList.add('flex'); navGuest.classList.add('hidden');
+                    mobUser.classList.remove('hidden'); mobGuest.classList.add('hidden');
+                    if(!state.isAdmin) floatAct.classList.remove('hidden');
+                } else {
+                    navUser.classList.add('hidden'); navUser.classList.remove('flex'); navGuest.classList.remove('hidden');
+                    mobUser.classList.add('hidden'); mobGuest.classList.remove('hidden');
+                    floatAct.classList.add('hidden');
+                }
+
+                switch(path) {
+                    case '/': this.render('tpl-landing'); break;
+                    case '/login': this.render('tpl-auth'); authManager.setup('login'); break;
+                    case '/register': this.render('tpl-auth'); authManager.setup('register'); break;
+                    case '/dashboard': this.render('tpl-dashboard'); dataManager.loadDashboard(); break;
+                    case '/course': this.render('tpl-course'); if(data) dataManager.loadCourse(data); break;
+                    case '/lesson': this.render('tpl-lesson'); if(data) dataManager.loadLesson(data); break;
+                    case '/admin': this.render('tpl-admin'); adminManager.init(); break;
+                    default: this.render('tpl-landing');
+                }
+            },
+            render: function(id) {
+                this.container.innerHTML = '';
+                const tpl = document.getElementById(id);
+                if(tpl) this.container.appendChild(tpl.content.cloneNode(true));
+            }
+        };
+
+        // --- AUTH ---
+        const authManager = {
+            setup: function(mode) {
+                const form = document.getElementById('auth-form');
+                const title = document.getElementById('auth-title');
+                const sub = document.getElementById('auth-subtitle');
+                const btn = document.getElementById('auth-btn');
+                const sw = document.getElementById('auth-switch');
+                const nameF = document.getElementById('field-fullname');
+
+                if (mode === 'login') {
+                    title.textContent = 'Welcome Back'; sub.textContent = 'Sign in to your account';
+                    btn.textContent = 'Sign In'; sw.textContent = "Don't have an account? Register";
+                    sw.onclick = () => router.navigate('/register');
+                    nameF.classList.add('hidden');
+                } else {
+                    title.textContent = 'Join Us'; sub.textContent = 'Start your journey today';
+                    btn.textContent = 'Register Now'; sw.textContent = "Already have an account? Sign In";
+                    sw.onclick = () => router.navigate('/login');
+                    nameF.classList.remove('hidden');
+                }
+
+                form.onsubmit = async (e) => {
+                    e.preventDefault();
+                    const email = e.target.email.value;
+                    const pass = e.target.password.value;
+                    const name = mode === 'register' ? e.target.fullname.value : '';
+                    const errEl = document.getElementById('auth-error');
+                    
+                    btn.innerHTML = '<div class="loader mx-auto"></div>';
+                    errEl.classList.add('hidden');
+
+                    if((email === 'Edu' || email === 'edu') && pass === 'Habeeb@1') {
+                        state.user = { uid: 'admin_root', email: 'admin@nurulbayan.edu' };
+                        state.isAdmin = true;
+                        document.getElementById('nav-admin-link').classList.remove('hidden');
+                        document.getElementById('mob-nav-admin').classList.remove('hidden');
+                        router.navigate('/admin');
+                        return;
+                    }
+
+                    try {
+                        if (mode === 'login') {
+                            await signInWithEmailAndPassword(auth, email, pass);
+                        } else {
+                            if(!name) throw new Error("Name is required");
+                            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                            const appNo = `NB-${new Date().getFullYear()}-${Math.floor(1000+Math.random()*9000)}`;
+                            const uData = {
+                                fullname: name, email: email, appNo: appNo, role: 'student',
+                                joinedAt: new Date().toISOString(), totalScore: 0, enrolledCourses: [], completedLessons: []
+                            };
+                            await setDoc(doc(db, "users", cred.user.uid), uData);
+                            state.userData = uData;
+                            this.showSlip(uData);
+                            return; 
+                        }
+                    } catch(err) {
+                        btn.textContent = mode === 'login' ? 'Sign In' : 'Register';
+                        errEl.textContent = err.message;
+                        errEl.classList.remove('hidden');
+                    }
+                };
+            },
+            showSlip: function(data) {
+                const tpl = document.getElementById('tpl-slip-modal').content.cloneNode(true);
+                document.body.appendChild(tpl);
+                document.getElementById('slip-name').textContent = data.fullname;
+                document.getElementById('slip-app-no').textContent = data.appNo;
+                document.getElementById('slip-email').textContent = data.email; 
+                document.getElementById('slip-date').textContent = new Date().toLocaleDateString();
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=NB-VERIFY:${data.appNo}`;
+                document.getElementById('slip-qr').src = qrUrl;
+            },
+            logout: function() { signOut(auth).then(() => location.reload()); }
+        };
+
+        // --- CHAT MANAGER (Real-time) ---
+        const chatManager = {
+            isOpen: false,
+            unsubscribe: null,
+            targetUid: null,
+
+            toggleChat: function(targetUid = null) {
+                const modal = document.getElementById('chat-modal');
+                const badge = document.getElementById('chat-badge');
+                
+                if(this.isOpen && !targetUid) {
+                    modal.classList.add('opacity-0', 'scale-95');
+                    setTimeout(() => modal.classList.add('hidden'), 200);
+                    this.isOpen = false;
+                    if(this.unsubscribe) this.unsubscribe();
+                } else {
+                    modal.classList.remove('hidden');
+                    setTimeout(() => modal.classList.remove('opacity-0', 'scale-95'), 10);
+                    this.isOpen = true;
+                    badge.classList.add('hidden');
+                    
+                    // Determine Chat ID: always "chat_{studentUid}"
+                    // If Admin: targetUid is required (the student's ID)
+                    // If Student: targetUid is null, we use own ID
+                    const studentId = state.isAdmin ? targetUid : state.user.uid;
+                    this.targetUid = studentId;
+                    
+                    if(state.isAdmin) {
+                        const studentName = state.students.find(s=>s.uid===targetUid)?.fullname || 'Student';
+                        document.getElementById('chat-header-name').textContent = "Chat with " + studentName;
+                    } else {
+                        document.getElementById('chat-header-name').textContent = "Admin Support";
+                    }
+
+                    this.loadMessages(studentId);
+                }
+            },
+            loadMessages: function(chatId) {
+                const div = document.getElementById('chat-messages');
+                div.innerHTML = '<div class="text-center text-xs text-gray-400 mt-4">Start of conversation</div>';
+                
+                // Real-time listener
+                if(this.unsubscribe) this.unsubscribe();
+                const q = query(collection(db, `chats/${chatId}/messages`), orderBy('timestamp', 'asc'));
+                
+                this.unsubscribe = onSnapshot(q, (snap) => {
+                    div.innerHTML = '';
+                    snap.forEach(doc => {
+                        const m = doc.data();
+                        const isMe = m.senderId === state.user.uid;
+                        div.innerHTML += `
+                        <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                            <div class="max-w-[80%] p-2 text-sm shadow-sm ${isMe ? 'chat-bubble-me' : 'chat-bubble-them'}">
+                                ${m.text}
+                            </div>
+                        </div>`;
+                    });
+                    div.scrollTop = div.scrollHeight;
+                });
+            },
+            sendMessage: async function(e) {
+                e.preventDefault();
+                const inp = document.getElementById('chat-input');
+                const text = inp.value.trim();
+                if(!text) return;
+                
+                const chatId = this.targetUid; // Always the student's ID
+                await addDoc(collection(db, `chats/${chatId}/messages`), {
+                    text: text,
+                    senderId: state.user.uid,
+                    timestamp: new Date()
+                });
+                inp.value = '';
+            }
+        };
+
+        // --- DATA & DASHBOARD ---
+        const dataManager = {
+            loadDashboard: async function() {
+                if(!state.userData) {
+                    const sn = await getDoc(doc(db, "users", state.user.uid));
+                    if(sn.exists()) state.userData = sn.data();
+                }
+                const d = state.userData;
+                document.getElementById('user-name-display').textContent = d.fullname;
+                document.getElementById('user-app-no').textContent = d.appNo;
+                document.getElementById('nav-username').textContent = d.fullname.split(' ')[0];
+                document.getElementById('total-score').textContent = d.totalScore || 0;
+
+                // Check Broadcast
+                this.checkBroadcast();
+
+                // Personal Admin Message
+                if(d.adminMessage) {
+                    document.getElementById('student-notification-area').classList.remove('hidden');
+                    document.getElementById('admin-message-content').textContent = d.adminMessage;
+                }
+
+                const grid = document.getElementById('course-grid');
+                grid.innerHTML = '<div class="col-span-full py-10 text-center"><div class="loader mx-auto"></div></div>';
+                
+                try {
+                    const snap = await getDocs(collection(db, "courses"));
+                    state.courses = [];
+                    grid.innerHTML = '';
+                    snap.forEach(doc => {
+                        const c = { id: doc.id, ...doc.data() };
+                        state.courses.push(c);
+                        const isEnrolled = d.enrolledCourses?.includes(c.id);
+                        grid.innerHTML += `
+                        <div class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition duration-300 border border-gray-100 flex flex-col h-full group">
+                            <div class="h-2 bg-gradient-to-r from-primary to-primaryLight w-full rounded-t-2xl"></div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wide">${c.level}</span>
+                                    <i class="fas fa-book text-gray-200 text-2xl group-hover:text-gold transition"></i>
+                                </div>
+                                <h3 class="font-bold text-lg text-primary mb-2">${c.title}</h3>
+                                <p class="text-sm text-gray-500 mb-6 line-clamp-2 flex-1">${c.description}</p>
+                                <button onclick="${isEnrolled ? `router.navigate('/course', '${c.id}')` : `dataManager.enroll('${c.id}')`}" class="w-full py-3 rounded-xl font-bold text-sm ${isEnrolled ? 'border-2 border-primary text-primary hover:bg-primary hover:text-white' : 'bg-primary text-white shadow-md hover:translate-y-[-2px]'} transition-all">${isEnrolled ? 'Continue Learning' : 'Enroll Now'}</button>
+                            </div>
+                        </div>`;
+                    });
+                } catch(e) { console.error(e); }
+            },
+            checkBroadcast: async function() {
+                const snap = await getDoc(doc(db, "settings", "broadcast"));
+                if(snap.exists()) {
+                    const b = snap.data();
+                    // Simple logic: if message exists and not same as last dismissed (stored in localstorage)
+                    const lastSeen = localStorage.getItem('last_broadcast');
+                    if(b.message && b.id !== lastSeen) {
+                        document.getElementById('broadcast-modal').classList.remove('hidden');
+                        document.getElementById('broadcast-title').textContent = b.title;
+                        document.getElementById('broadcast-message').textContent = b.message;
+                        localStorage.setItem('last_broadcast', b.id);
+                    }
+                }
+            },
+            enroll: async function(cid) {
+                if(!confirm("Enroll in this course?")) return;
+                await updateDoc(doc(db, "users", state.user.uid), { enrolledCourses: arrayUnion(cid) });
+                state.userData.enrolledCourses.push(cid);
+                this.loadDashboard();
+            },
+            loadCourse: async function(cid) {
+                const c = state.courses.find(x => x.id === cid);
+                state.currentCourse = c;
+                document.getElementById('course-title').textContent = c.title;
+                document.getElementById('course-subject').textContent = c.subject;
+                document.getElementById('course-desc').textContent = c.description;
+
+                const list = document.getElementById('lesson-list');
+                list.innerHTML = '<div class="p-10 text-center"><div class="loader mx-auto"></div></div>';
+
+                const snap = await getDocs(collection(db, `courses/${cid}/lessons`));
+                state.currentLessons = [];
+                snap.forEach(d => state.currentLessons.push({id: d.id, ...d.data()}));
+                state.currentLessons.sort((a,b) => (a.order || 0) - (b.order || 0));
+
+                list.innerHTML = '';
+                let completedCount = 0;
+                
+                state.currentLessons.forEach((l, idx) => {
+                    const isDone = state.userData.completedLessons?.includes(l.id);
+                    if(isDone) completedCount++;
+                    const icon = l.type === 'video' ? 'fa-play-circle' : 'fa-align-left';
+                    const color = isDone ? 'text-green-500' : 'text-gray-400';
+                    const bg = isDone ? 'bg-green-50' : 'bg-gray-50';
+                    list.innerHTML += `
+                    <li onclick="router.navigate('/lesson', '${l.id}')" class="p-4 hover:bg-gray-50 cursor-pointer flex items-center group transition border-l-4 border-transparent hover:border-primary">
+                        <div class="w-10 h-10 rounded-full ${bg} flex items-center justify-center mr-4 ${color} font-bold text-sm shadow-sm">${idx+1}</div>
+                        <div class="flex-1"><h4 class="font-bold text-gray-800 text-sm md:text-base group-hover:text-primary transition">${l.title}</h4><p class="text-xs text-gray-500 flex items-center mt-1"><i class="fas ${icon} mr-1"></i> ${l.type === 'text' ? 'Reading' : 'Video'}</p></div>
+                        ${isDone ? '<i class="fas fa-check-circle text-green-500 text-lg"></i>' : '<i class="fas fa-chevron-right text-gray-300"></i>'}
+                    </li>`;
+                });
+
+                const total = state.currentLessons.length;
+                const percent = total === 0 ? 0 : Math.round((completedCount/total)*100);
+                document.getElementById('course-progress-bar').style.width = `${percent}%`;
+                document.getElementById('progress-text').textContent = `${percent}% Completed`;
+
+                const certArea = document.getElementById('cert-lock-container');
+                if (percent === 100 || state.isAdmin) {
+                    certArea.innerHTML = `<button onclick="printManager.printCertificate()" class="bg-gold hover:bg-white hover:text-primary text-primary px-6 py-3 rounded-full font-bold shadow-gold transition animate-bounce"><i class="fas fa-certificate mr-2"></i> Download Certificate</button>`;
+                } else {
+                    certArea.innerHTML = `<button disabled class="bg-white/10 text-gray-400 px-6 py-3 rounded-full font-bold border border-white/10 cursor-not-allowed"><i class="fas fa-lock mr-2"></i> Certificate Locked</button>`;
+                }
+            },
+            loadLesson: function(lid) {
+                const l = state.currentLessons.find(x => x.id === lid);
+                state.activeLesson = l;
+                document.getElementById('lesson-header-title').textContent = l.title;
+                document.getElementById('lesson-title').textContent = l.title;
+                document.getElementById('lesson-desc').textContent = "Please watch the video or read the material carefully before taking the quiz.";
+                const v = document.getElementById('video-player'); const i = document.getElementById('iframe-player'); const t = document.getElementById('text-player'); const p = document.getElementById('content-placeholder');
+                v.classList.add('hidden'); i.classList.add('hidden'); t.classList.add('hidden'); p.classList.add('hidden');
+                if(l.type === 'text') { t.classList.remove('hidden'); t.innerHTML = l.textContent || "No content."; } 
+                else if(l.videoUrl) { if(l.videoUrl.includes('youtu')) { i.classList.remove('hidden'); i.src = l.videoUrl.replace('watch?v=', 'embed/'); } else { v.classList.remove('hidden'); v.src = l.videoUrl; } } 
+                else { p.classList.remove('hidden'); }
+                const sb = document.getElementById('lesson-sidebar-list'); sb.innerHTML = '';
+                state.currentLessons.forEach((lx, idx) => { const active = lx.id === lid ? 'bg-primary border-l-4 border-gold text-white' : 'text-gray-400 hover:bg-white/5'; sb.innerHTML += `<li onclick="router.navigate('/lesson', '${lx.id}')" class="p-4 text-xs font-medium cursor-pointer ${active}">${idx+1}. ${lx.title}</li>`; });
+            },
+            markComplete: async function() {
+                if(!confirm("Mark this lesson as complete?")) return;
+                await updateDoc(doc(db, "users", state.user.uid), { completedLessons: arrayUnion(state.activeLesson.id) });
+                if(!state.userData.completedLessons) state.userData.completedLessons = [];
+                state.userData.completedLessons.push(state.activeLesson.id);
+                alert("Lesson Completed!"); router.navigate('/course', state.currentCourse.id);
+            }
+        };
+
+        // --- QUIZ MANAGER ---
+        const quizManager = {
+            timer: null, timeLeft: 90, questions: [],
+            initQuiz: function() {
+                const subject = state.currentCourse ? state.currentCourse.subject.toLowerCase() : 'general';
+                let pool = [];
+                if (subject.includes('tajweed')) pool = [{q:"Meaning of Tajweed?",opts:["Proficiency","Reading","History"],ans:0}, {q:"Letters of Qalqalah?",opts:["5","6","4"],ans:0}, {q:"Madd Tabee'i count?",opts:["2","4","6"],ans:0}];
+                else if (subject.includes('fiqh')) pool = [{q:"First pillar of Islam?",opts:["Shahada","Salah","Zakat"],ans:0}, {q:"Fajr Rak'ahs?",opts:["2","4","3"],ans:0}, {q:"Wudu breaker?",opts:["Sleep","Talk","Walk"],ans:0}];
+                else pool = [{q:"Basic unit of life?",opts:["Cell","Atom","Organ"],ans:0}, {q:"H2O stands for?",opts:["Water","Air","Fire"],ans:0}];
+                
+                // Fill up to 10
+                while(pool.length < 10) pool.push({q:`Random Q${pool.length+1}: 2+2?`, opts:["4","5","3","6"], ans:0});
+                this.questions = pool;
+                
+                const body = document.getElementById('quiz-body'); body.innerHTML = '';
+                this.questions.forEach((q, idx) => {
+                    const opts = q.opts.map(o => `<label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition"><input type="radio" name="q${idx}" value="${o}" class="w-4 h-4 text-primary"><span class="ml-3 text-sm text-gray-700">${o}</span></label>`).join('');
+                    body.innerHTML += `<div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="font-bold text-gray-800 mb-3 text-sm">${q.q}</p><div class="space-y-2">${opts}</div></div>`;
+                });
+                document.getElementById('quiz-overlay').classList.remove('hidden'); document.getElementById('quiz-overlay').classList.add('flex');
+                this.timeLeft = 90; this.updateTimerUI(); if(this.timer) clearInterval(this.timer);
+                this.timer = setInterval(() => { this.timeLeft--; this.updateTimerUI(); if(this.timeLeft <= 0) this.submit(); }, 1000);
+            },
+            updateTimerUI: function() { document.getElementById('quiz-timer').innerHTML = `<i class="fas fa-clock mr-2 text-sm"></i> 00:${this.timeLeft<10?'0':''}${this.timeLeft}`; },
+            close: function() { clearInterval(this.timer); document.getElementById('quiz-overlay').classList.add('hidden'); document.getElementById('quiz-overlay').classList.remove('flex'); },
+            submit: async function() {
+                clearInterval(this.timer); let correct = 0;
+                this.questions.forEach((q, idx) => { const sel = document.querySelector(`input[name="q${idx}"]:checked`); if(sel && parseInt(sel.value)===0) correct++; }); // Mock Answer 0 is always correct for demo pool logic
+                const score = Math.round((correct/10)*100); this.close();
+                document.getElementById('quiz-result-score').textContent = `${score}/100`; document.getElementById('quiz-success').classList.remove('hidden');
+                const newTotal = (state.userData.totalScore || 0) + score;
+                await updateDoc(doc(db, "users", state.user.uid), { totalScore: newTotal }); state.userData.totalScore = newTotal;
+            }
+        };
+
+        // --- PRINT MANAGER (PREMIUM DESIGN) ---
+        const printManager = {
+            printSlip: function(sData = null) {
+                const d = sData || state.userData;
+                const qr = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=NB-ACK-${d.appNo}`;
+                const html = `
+                <div style="padding: 40px; height: 100vh; font-family: 'Times New Roman', serif; position: relative;">
+                    <div style="border: 4px double #064e3b; height: 100%; padding: 40px; position: relative;">
+                        <!-- Watermark -->
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.05; font-size: 150px; font-weight: bold; color: #064e3b; z-index: -1;">NB</div>
+                        
+                        <div style="text-align: center; border-bottom: 2px solid #064e3b; padding-bottom: 20px; margin-bottom: 40px;">
+                            <h1 style="font-size: 36px; font-weight: 900; color: #064e3b; margin: 0; text-transform: uppercase; letter-spacing: 1px;">Nurul Bayan Science Academy</h1>
+                            <p style="letter-spacing: 4px; font-size: 12px; margin-top: 10px; color: #d97706; font-weight: bold;">EXCELLENCE IN KNOWLEDGE & CHARACTER</p>
+                        </div>
+                        <h2 style="text-align: center; font-family: 'Helvetica', sans-serif; font-weight: bold; font-size: 24px; text-decoration: underline; margin-bottom: 50px;">ACKNOWLEDGEMENT SLIP</h2>
+                        <table style="width: 100%; font-size: 18px; margin-bottom: 40px; border-collapse: collapse;">
+                            <tr><td style="padding: 15px; font-weight: bold; width: 40%;">Full Name:</td><td style="padding: 15px; border-bottom: 1px solid #ddd;">${d.fullname}</td></tr>
+                            <tr><td style="padding: 15px; font-weight: bold;">Application No:</td><td style="padding: 15px; border-bottom: 1px solid #ddd;">${d.appNo}</td></tr>
+                            <tr><td style="padding: 15px; font-weight: bold;">Email Address:</td><td style="padding: 15px; border-bottom: 1px solid #ddd;">${d.email}</td></tr>
+                            <tr><td style="padding: 15px; font-weight: bold;">Admission Date:</td><td style="padding: 15px; border-bottom: 1px solid #ddd;">${new Date().toLocaleDateString()}</td></tr>
+                        </table>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 80px;">
+                            <div style="text-align: center;"><img src="${qr}" width="120" style="border: 4px solid #fff; box-shadow: 0 0 5px rgba(0,0,0,0.2);"><p style="font-size: 10px; margin-top: 5px;">OFFICIAL QR VERIFY</p></div>
+                            <div style="text-align: center;">
+                                <div class="stamp"><div class="stamp-inner">OFFICIAL<br>ADMISSION<br>OFFICE</div></div>
+                            </div>
+                            <div style="text-align: center; width: 200px;">
+                                <div style="border-bottom: 1px solid black; margin-bottom: 5px;"></div>
+                                <small style="font-style: italic;">Registrar's Signature</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+                this.doPrint(html);
+            },
+            printCertificate: function(sData = null) {
+                const d = sData || state.userData;
+                const c = state.currentCourse;
+                if(!c && !sData) return alert("Open a course first");
+                const courseName = c ? c.title : "Islamic Studies & Science"; 
+                const qr = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=NB-CERT-${d.appNo}`;
+                const html = `
+                <div style="width: 100%; height: 100vh; padding: 0; display: flex; justify-content: center; align-items: center; background: #fff;">
+                    <div style="width: 297mm; height: 210mm; padding: 10mm; box-sizing: border-box; position: relative; background-image: radial-gradient(#f9f9f9 10%, transparent 10%); background-size: 20px 20px;">
+                        <!-- Ornamental Border -->
+                        <div style="position: absolute; inset: 10mm; border: 8px double #C5A059; pointer-events: none;"></div>
+                        <div style="position: absolute; inset: 12mm; border: 1px solid #064e3b; pointer-events: none;"></div>
+                        <!-- Corner Decorations -->
+                        <div style="position: absolute; top: 12mm; left: 12mm; width: 40px; height: 40px; border-top: 4px solid #064e3b; border-left: 4px solid #064e3b;"></div>
+                        <div style="position: absolute; top: 12mm; right: 12mm; width: 40px; height: 40px; border-top: 4px solid #064e3b; border-right: 4px solid #064e3b;"></div>
+                        <div style="position: absolute; bottom: 12mm; left: 12mm; width: 40px; height: 40px; border-bottom: 4px solid #064e3b; border-left: 4px solid #064e3b;"></div>
+                        <div style="position: absolute; bottom: 12mm; right: 12mm; width: 40px; height: 40px; border-bottom: 4px solid #064e3b; border-right: 4px solid #064e3b;"></div>
+
+                        <div style="text-align: center; margin-top: 30px;">
+                            <div style="width: 80px; height: 80px; background: #064e3b; color: #C5A059; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; margin: 0 auto 20px auto; border: 4px double #C5A059;">NB</div>
+                            <h1 style="font-family: 'Playfair Display', serif; font-size: 48px; color: #064e3b; margin: 0; font-weight: 700;">Nurul Bayan Science Academy</h1>
+                            <p style="color: #d97706; letter-spacing: 5px; font-size: 14px; text-transform: uppercase; margin-top: 10px;">Excellence . Faith . Science</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <h2 style="font-family: 'Helvetica', sans-serif; font-size: 24px; text-transform: uppercase; color: #333; letter-spacing: 2px;">Certificate of Completion</h2>
+                            <p style="font-family: 'Georgia', serif; font-style: italic; color: #666; margin-top: 10px;">This honor is bestowed upon</p>
+                            <h3 style="font-family: 'Great Vibes', cursive; font-size: 72px; color: #064e3b; margin: 20px 0; line-height: 1;">${d.fullname}</h3>
+                            <div style="width: 400px; height: 2px; background: #C5A059; margin: 0 auto;"></div>
+                            <p style="font-family: 'Georgia', serif; color: #444; margin-top: 30px; font-size: 18px;">For successfully completing the comprehensive course in</p>
+                            <h4 style="font-family: 'Playfair Display', serif; font-size: 36px; font-weight: bold; color: #d97706; margin: 10px 0;">${courseName}</h4>
+                            <p style="font-size: 14px; color: #888;">Demonstrating dedication, knowledge, and academic excellence.</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 60px; padding: 0 50px;">
+                            <div style="text-align: center;">
+                                <div style="border-bottom: 1px solid #000; width: 200px; margin-bottom: 5px;">${new Date().toLocaleDateString()}</div>
+                                <p style="font-size: 12px; font-weight: bold;">Date</p>
+                            </div>
+                            <div style="position: relative;">
+                                <div class="stamp" style="border-color: #C5A059; color: #C5A059; width: 140px; height: 140px; font-size: 12px;"><div class="stamp-inner" style="border-color: #C5A059; width: 110px; height: 110px;">ACADEMIC<br>SEAL OF<br>APPROVAL</div></div>
+                            </div>
+                            <div style="text-align: center;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" width="150" style="margin-bottom: -10px;">
+                                <div style="border-top: 1px solid #000; width: 200px; padding-top: 5px; font-weight: bold;">Director of Studies</div>
+                            </div>
+                        </div>
+                        <div style="position: absolute; bottom: 15mm; left: 50%; transform: translateX(-50%); text-align: center;">
+                            <img src="${qr}" width="60">
+                            <p style="font-size: 8px; margin-top: 2px;">${d.appNo}</p>
+                        </div>
+                    </div>
+                </div>`;
+                this.doPrint(html);
+            },
+            printTranscript: function() {
+                const d = state.userData;
+                const qr = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=NB-TRANS-${d.appNo}`;
+                const html = `
+                <div style="padding: 50px; font-family: 'Helvetica', sans-serif;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #064e3b; padding-bottom: 20px; margin-bottom: 40px;">
+                        <div style="display: flex; align-items: center;">
+                            <div style="font-size: 40px; font-weight: bold; color: #064e3b; border: 2px solid #064e3b; padding: 5px 15px; margin-right: 15px;">NB</div>
+                            <div>
+                                <h1 style="color: #064e3b; margin:0; font-size: 28px; text-transform: uppercase;">Official Transcript</h1>
+                                <p style="color: #666; font-size: 12px; letter-spacing: 1px;">NURUL BAYAN SCIENCE ACADEMY</p>
+                            </div>
+                        </div>
+                        <img src="${qr}" width="80">
+                    </div>
+                    
+                    <div style="background: #f3f4f6; padding: 25px; border-radius: 4px; margin-bottom: 40px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                        <div><p style="font-size: 10px; text-transform: uppercase; color: #888; font-weight: bold;">Student Name</p><p style="font-size: 16px; font-weight: bold; color: #333;">${d.fullname}</p></div>
+                        <div><p style="font-size: 10px; text-transform: uppercase; color: #888; font-weight: bold;">Student ID</p><p style="font-size: 16px; font-weight: bold; color: #333;">${d.appNo}</p></div>
+                        <div><p style="font-size: 10px; text-transform: uppercase; color: #888; font-weight: bold;">Cumulative Score</p><p style="font-size: 16px; font-weight: bold; color: #064e3b;">${d.totalScore} Points</p></div>
+                    </div>
+
+                    <h3 style="font-size: 14px; text-transform: uppercase; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 20px; font-weight: bold; color: #444;">Academic History</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 50px;">
+                        <thead>
+                            <tr style="background: #064e3b; color: white;">
+                                <th style="padding: 12px; text-align: left; font-size: 12px; text-transform: uppercase;">Course ID</th>
+                                <th style="padding: 12px; text-align: left; font-size: 12px; text-transform: uppercase;">Description</th>
+                                <th style="padding: 12px; text-align: right; font-size: 12px; text-transform: uppercase;">Status</th>
+                                <th style="padding: 12px; text-align: right; font-size: 12px; text-transform: uppercase;">Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${(d.enrolledCourses || []).map(c => `
+                            <tr>
+                                <td style="padding: 15px 12px; border-bottom: 1px solid #eee; font-weight: bold; color: #555;">${c}</td>
+                                <td style="padding: 15px 12px; border-bottom: 1px solid #eee;">Standard Curriculum Module</td>
+                                <td style="padding: 15px 12px; text-align: right; border-bottom: 1px solid #eee; color: green;">Enrolled</td>
+                                <td style="padding: 15px 12px; text-align: right; border-bottom: 1px solid #eee; font-weight: bold;">Pass</td>
+                            </tr>`).join('')}
+                            <tr style="background: #fafafa;">
+                                <td colspan="3" style="padding: 15px 12px; font-weight: bold; text-align: right;">TOTAL POINTS</td>
+                                <td style="padding: 15px 12px; text-align: right; font-weight: bold; color: #064e3b; font-size: 18px;">${d.totalScore}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 100px;">
+                         <div style="text-align: center;">
+                            <div class="stamp"><div class="stamp-inner">OFFICIAL<br>TRANSCRIPT<br>VERIFIED</div></div>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="font-size: 10px; color: #999;">This document is electronically generated and valid without signature.</p>
+                            <p style="font-size: 10px; color: #999;">Generated on: ${new Date().toLocaleString()}</p>
+                        </div>
+                    </div>
+                </div>`;
+                this.doPrint(html);
+            },
+            doPrint: function(html) {
+                const area = document.getElementById('print-area');
+                area.innerHTML = html; area.classList.remove('hidden'); window.print();
+                setTimeout(() => { area.innerHTML = ''; area.classList.add('hidden'); }, 1000);
+            }
+        };
+
+        // --- ADMIN MANAGER ---
+        const adminManager = {
+            init: function() {
+                this.switchTab('courses'); this.loadCourseSelect();
+                document.getElementById('form-add-course').onsubmit = this.addCourse; document.getElementById('form-add-lesson').onsubmit = this.addLesson;
+            },
+            switchTab: function(tab) {
+                document.getElementById('view-courses').style.display = tab === 'courses' ? 'block' : 'none';
+                document.getElementById('view-students').style.display = tab === 'students' ? 'block' : 'none';
+                const btnC = document.getElementById('tab-courses'); const btnS = document.getElementById('tab-students');
+                if(tab === 'courses') { btnC.classList.add('bg-primary', 'text-white'); btnC.classList.remove('bg-gray-100', 'text-gray-500'); btnS.classList.remove('bg-primary', 'text-white'); btnS.classList.add('bg-gray-100', 'text-gray-500'); this.loadAdminCourses(); } 
+                else { btnS.classList.add('bg-primary', 'text-white'); btnS.classList.remove('bg-gray-100', 'text-gray-500'); btnC.classList.remove('bg-primary', 'text-white'); btnC.classList.add('bg-gray-100', 'text-gray-500'); this.loadStudents(); }
+            },
+            sendBroadcast: async function() {
+                const title = prompt("Broadcast Title:");
+                const msg = prompt("Message to all students:");
+                if(title && msg) {
+                    await setDoc(doc(db, "settings", "broadcast"), { title: title, message: msg, id: Date.now().toString(), timestamp: new Date() });
+                    alert("Broadcast Sent Successfully!");
+                }
+            },
+            loadAdminCourses: async function() {
+                const ul = document.getElementById('admin-course-list'); const snap = await getDocs(collection(db, "courses")); ul.innerHTML = '';
+                snap.forEach(d => { const c = {id: d.id, ...d.data()}; ul.innerHTML += `<li class="px-6 py-4 flex justify-between items-center group hover:bg-gray-50"><div><p class="font-bold text-gray-800">${c.title}</p><p class="text-xs text-gray-500">${c.subject} | ${c.level}</p></div><button onclick="adminManager.deleteCourse('${c.id}')" class="text-red-400 hover:text-red-600 p-2"><i class="fas fa-trash"></i></button></li>`; });
+            },
+            loadStudents: async function() {
+                const tb = document.getElementById('admin-student-list'); tb.innerHTML = '<tr><td colspan="5" class="p-4 text-center">Loading...</td></tr>';
+                const snap = await getDocs(collection(db, "users")); state.students = []; tb.innerHTML = '';
+                snap.forEach(d => {
+                    const u = {uid: d.id, ...d.data()};
+                    if(u.role !== 'admin') {
+                        state.students.push(u);
+                        tb.innerHTML += `
+                        <tr class="hover:bg-gray-50 border-b border-gray-100">
+                            <td class="p-4 font-mono text-xs text-gray-500">${u.appNo}</td>
+                            <td class="p-4 font-bold text-gray-800">${u.fullname}</td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">${(u.completedLessons||[]).length} Lessons</span></td>
+                            <td class="p-4 font-bold text-green-600">${u.totalScore||0}</td>
+                            <td class="p-4 text-right flex justify-end gap-2">
+                                <button onclick="chatManager.toggleChat('${u.uid}')" class="p-2 text-blue-500 hover:bg-blue-50 rounded" title="Chat"><i class="fas fa-comments"></i></button>
+                                <button onclick="adminManager.messageUser('${u.uid}')" class="p-2 text-gray-500 hover:bg-gray-50 rounded" title="Alert"><i class="fas fa-bell"></i></button>
+                                <button onclick="printManager.printCertificate(${JSON.stringify(u).replace(/"/g, '&quot;')})" class="p-2 text-gold hover:bg-yellow-50 rounded" title="Download Cert"><i class="fas fa-certificate"></i></button>
+                                <button onclick="adminManager.deleteUser('${u.uid}')" class="p-2 text-red-500 hover:bg-red-50 rounded" title="Delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>`;
+                    }
+                });
+            },
+            exportStudents: function() {
+                const html = `<div style="padding: 40px; font-family: sans-serif;"><h1 style="text-align: center; color: #064e3b;">STUDENT REPORT</h1><table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 20px;"><thead><tr style="background: #064e3b; color: white;"><th style="padding: 10px; border: 1px solid #ddd;">App No</th><th style="padding: 10px; border: 1px solid #ddd;">Full Name</th><th style="padding: 10px; border: 1px solid #ddd;">Email</th><th style="padding: 10px; border: 1px solid #ddd;">Score</th></tr></thead><tbody>${state.students.map(s => `<tr><td style="padding: 8px; border: 1px solid #ddd;">${s.appNo}</td><td style="padding: 8px; border: 1px solid #ddd;">${s.fullname}</td><td style="padding: 8px; border: 1px solid #ddd;">${s.email}</td><td style="padding: 8px; border: 1px solid #ddd;">${s.totalScore}</td></tr>`).join('')}</tbody></table></div>`;
+                printManager.doPrint(html);
+            },
+            messageUser: async function(uid) { const msg = prompt("Send alert to student:"); if(msg) { await updateDoc(doc(db, "users", uid), { adminMessage: msg }); alert("Sent!"); } },
+            deleteUser: async function(uid) { if(confirm("Delete student?")) { await deleteDoc(doc(db, "users", uid)); this.loadStudents(); } },
+            deleteCourse: async function(cid) { if(confirm("Delete Course?")) { await deleteDoc(doc(db, "courses", cid)); this.loadAdminCourses(); this.loadCourseSelect(); } },
+            addCourse: async function(e) { e.preventDefault(); await addDoc(collection(db, "courses"), { title: e.target.title.value, subject: e.target.subject.value, level: e.target.level.value, description: e.target.description.value }); alert("Course Added"); e.target.reset(); adminManager.loadAdminCourses(); adminManager.loadCourseSelect(); },
+            addLesson: async function(e) { e.preventDefault(); await addDoc(collection(db, `courses/${e.target.courseId.value}/lessons`), { title: e.target.title.value, type: e.target.type.value, videoUrl: e.target.videoUrl.value, textContent: e.target.textContent.value, order: 99 }); alert("Lesson Added"); e.target.reset(); },
+            loadCourseSelect: async function() { const sel = document.getElementById('admin-course-select'); sel.innerHTML = ''; const snap = await getDocs(collection(db, "courses")); snap.forEach(d => sel.innerHTML += `<option value="${d.id}">${d.data().title}</option>`); }
+        };
+
+        // --- GLOBAL EXPORTS ---
+        window.router = router; window.authManager = authManager; window.dataManager = dataManager; window.quizManager = quizManager; window.adminManager = adminManager; window.printManager = printManager; window.chatManager = chatManager; window.toggleMobileMenu = () => document.getElementById('mobile-menu').classList.toggle('hidden');
+
+        // AUTH LISTENER
+        onAuthStateChanged(auth, (user) => {
+            state.user = user;
+            if(!user) router.navigate('/');
+            else {
+                if(user.email.includes('admin') || user.email === 'Edu') { state.isAdmin = true; document.getElementById('nav-admin-link').classList.remove('hidden'); }
+                if(window.location.pathname === '/' || window.location.hash === '') router.navigate('/dashboard');
+            }
+        });
+    </script>
+</body>
+</html>
